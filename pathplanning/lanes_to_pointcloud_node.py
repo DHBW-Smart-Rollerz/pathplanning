@@ -103,9 +103,11 @@ class LanesToPointCloudNode(Node):
             points_array[:, 3] = rgb_float
             data = points_array.tobytes()
 
+            # Keep the stamp of the camera frame; the points are world coordinates,
+            # so the frame stays "map" (not the frame_id of the camera image)
             header = Header()
-            header.stamp = self.get_clock().now().to_msg()
-            header.frame_id = msg.header.frame_id if hasattr(msg, "header") else "map"
+            header.stamp = msg.header.stamp
+            header.frame_id = "map"
 
             pointcloud_msg = PointCloud2()
             pointcloud_msg.header = header
