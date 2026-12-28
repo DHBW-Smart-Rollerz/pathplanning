@@ -102,8 +102,8 @@ ros2 launch pathplanning pathplanning.launch.py debug:=true crossing_interferenc
 
 | Topic | Type | Description |
 | --- | --- | --- |
-| `/path_planning/target/left` | `std_msgs/Float32MultiArray` | Polynomial coefficients of the left driving path (midline between left and center lane). |
-| `/path_planning/target/right` | `std_msgs/Float32MultiArray` | Polynomial coefficients of the right driving path (midline between center and right lane). |
+| `/path_planning/target/left` | `state_msgs/Float32ArrayStamped` | Polynomial coefficients of the left driving path (midline between left and center lane), with the header of the camera frame. |
+| `/path_planning/target/right` | `state_msgs/Float32ArrayStamped` | Polynomial coefficients of the right driving path (midline between center and right lane), with the header of the camera frame. |
 | `/path_planning/debug/left` | `visualization_msgs/Marker` | Fitted left lane (debug only). |
 | `/path_planning/debug/center` | `visualization_msgs/Marker` | Fitted center lane (debug only). |
 | `/path_planning/debug/right` | `visualization_msgs/Marker` | Fitted right lane (debug only). |

@@ -17,6 +17,7 @@
 
   <!-- Custom Dependencies -->
   <depend>lane_msgs</depend>
+  <depend>state_msgs</depend>
 
   <!-- Test Dependencies -->
   <test_depend>ament_copyright</test_depend>

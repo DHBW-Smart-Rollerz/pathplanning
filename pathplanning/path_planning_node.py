@@ -12,7 +12,8 @@ import visualization_msgs
 from geometry_msgs.msg import Point
 from lane_msgs.msg import Lane, LaneDetectionResult
 from smarty_utils.smarty_node import SmartyNode
-from std_msgs.msg import Float32MultiArray, String
+from state_msgs.msg import Float32ArrayStamped
+from std_msgs.msg import String
 from visualization_msgs.msg import Marker
 
 from pathplanning.ransac import Ransac
@@ -125,10 +126,10 @@ class PathPlanningNode(SmartyNode):
         )
 
         self.left_path_publisher = self.create_publisher(
-            Float32MultiArray, "/path_planning/target/left", 10
+            Float32ArrayStamped, "/path_planning/target/left", 10
         )
         self.right_path_publisher = self.create_publisher(
-            Float32MultiArray, "/path_planning/target/right", 10
+            Float32ArrayStamped, "/path_planning/target/right", 10
         )
 
         self.lanes = [
@@ -239,7 +240,8 @@ class PathPlanningNode(SmartyNode):
                 color=(255, 255, 255),
             )
 
-        left_path_msg = Float32MultiArray()
+        # Both trajectories keep the header of the camera frame they come from
+        left_path_msg = Float32ArrayStamped(header=result.header)
         left_path_msg.data = left_coeffs[::-1].tolist()
         self.left_path_publisher.publish(left_path_msg)
 
@@ -252,7 +254,7 @@ class PathPlanningNode(SmartyNode):
                 color=(255, 255, 255),
             )
 
-        right_path_msg = Float32MultiArray()
+        right_path_msg = Float32ArrayStamped(header=result.header)
         right_path_msg.data = right_coeffs[::-1].tolist()
         self.right_path_publisher.publish(right_path_msg)
 
